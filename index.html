@@ -21,523 +21,186 @@
     --sidebar-w: 240px;
   }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
-  /* ─── LOGIN ─── */
-  #login-screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg);
-    position: relative;
-    overflow: hidden;
-  }
+  /* LOGIN */
+  #login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg); position: relative; overflow: hidden; }
+  #login-screen::before { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%); top: -100px; right: -150px; border-radius: 50%; pointer-events: none; }
+  #login-screen::after { content: ''; position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(46,204,113,0.08) 0%, transparent 70%); bottom: -50px; left: -100px; border-radius: 50%; pointer-events: none; }
 
-  #login-screen::before {
-    content: '';
-    position: absolute;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
-    top: -100px; right: -150px;
-    border-radius: 50%;
-    pointer-events: none;
-  }
+  .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 52px 48px; width: 420px; max-width: 95vw; position: relative; z-index: 1; animation: fadeUp 0.6s ease both; }
 
-  #login-screen::after {
-    content: '';
-    position: absolute;
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(46,204,113,0.08) 0%, transparent 70%);
-    bottom: -50px; left: -100px;
-    border-radius: 50%;
-    pointer-events: none;
-  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
-  .login-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 52px 48px;
-    width: 420px;
-    max-width: 95vw;
-    position: relative;
-    z-index: 1;
-    animation: fadeUp 0.6s ease both;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .login-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 36px;
-  }
-
-  .logo-mark {
-    width: 40px; height: 40px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 18px;
-    color: #0d1f17;
-  }
-
-  .logo-text {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 20px;
-    color: var(--text);
-  }
-
+  .login-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .logo-mark { width: 40px; height: 40px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: #0d1f17; }
+  .logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; color: var(--text); }
   .logo-text span { color: var(--gold); }
-
-  h1.login-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 26px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    line-height: 1.2;
-  }
-
-  .login-sub {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 32px;
-  }
-
-  label {
-    display: block;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 6px;
-    font-weight: 500;
-  }
-
-  input[type="email"], input[type="password"] {
-    width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 16px;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.2s;
-    margin-bottom: 20px;
-  }
-
+  h1.login-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
+  .login-sub { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+  input[type="email"], input[type="password"] { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; outline: none; transition: border-color 0.2s; margin-bottom: 20px; }
   input:focus { border-color: var(--gold); }
-
-  .btn-login {
-    width: 100%;
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    color: #0d1f17;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    border: none;
-    border-radius: 10px;
-    padding: 14px;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.1s;
-    letter-spacing: 0.3px;
-  }
-
+  .btn-login { width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #0d1f17; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; border: none; border-radius: 10px; padding: 14px; cursor: pointer; transition: opacity 0.2s, transform 0.1s; letter-spacing: 0.3px; }
   .btn-login:hover { opacity: 0.9; transform: translateY(-1px); }
-  .btn-login:active { transform: translateY(0); }
+  .login-hint { text-align: center; margin-top: 20px; font-size: 12px; color: var(--muted); }
 
-  .login-hint {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  /* ─── APP SHELL ─── */
+  /* APP SHELL */
   #app-shell { display: none; min-height: 100vh; }
 
-  /* ─── SIDEBAR ─── */
-  .sidebar {
-    position: fixed;
-    left: 0; top: 0; bottom: 0;
-    width: var(--sidebar-w);
-    background: var(--surface);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    padding: 28px 0;
-    z-index: 100;
-  }
-
-  .sidebar-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 24px 32px;
-    border-bottom: 1px solid var(--border);
-  }
-
+  /* SIDEBAR */
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 28px 0; z-index: 100; }
+  .sidebar-logo { display: flex; align-items: center; gap: 10px; padding: 0 24px 32px; border-bottom: 1px solid var(--border); }
   .sidebar-logo .logo-mark { width: 34px; height: 34px; font-size: 15px; border-radius: 8px; }
   .sidebar-logo .logo-text { font-size: 17px; }
-
   nav { flex: 1; padding: 24px 12px; display: flex; flex-direction: column; gap: 4px; }
-
-  .nav-label {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 0 12px;
-    margin: 16px 0 8px;
-  }
-
-  .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 11px 12px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 500;
-    border: none;
-    background: none;
-    width: 100%;
-    text-align: left;
-    text-decoration: none;
-  }
-
+  .nav-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); padding: 0 12px; margin: 16px 0 8px; }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px; cursor: pointer; transition: background 0.15s, color 0.15s; color: var(--muted); font-size: 14px; font-weight: 500; border: none; background: none; width: 100%; text-align: left; text-decoration: none; }
   .nav-item:hover { background: var(--surface2); color: var(--text); }
-
-  .nav-item.active {
-    background: rgba(201,168,76,0.15);
-    color: var(--gold-light);
-  }
-
-  .nav-icon {
-    width: 30px; height: 30px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 15px;
-    flex-shrink: 0;
-    background: var(--surface2);
-  }
-
-  .nav-item.active .nav-icon {
-    background: rgba(201,168,76,0.2);
-  }
-
-  .sidebar-footer {
-    padding: 20px 24px;
-    border-top: 1px solid var(--border);
-  }
-
-  .user-badge {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .avatar {
-    width: 34px; height: 34px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    color: #0d1f17;
-    flex-shrink: 0;
-  }
-
+  .nav-item.active { background: rgba(201,168,76,0.15); color: var(--gold-light); }
+  .nav-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; background: var(--surface2); }
+  .nav-item.active .nav-icon { background: rgba(201,168,76,0.2); }
+  .sidebar-footer { padding: 20px 24px; border-top: 1px solid var(--border); }
+  .user-badge { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: #0d1f17; flex-shrink: 0; }
   .user-info { flex: 1; overflow: hidden; }
   .user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .user-role { font-size: 11px; color: var(--muted); }
-
-  .logout-btn {
-    background: none; border: none; cursor: pointer;
-    color: var(--muted); font-size: 16px; padding: 4px;
-    transition: color 0.2s;
-  }
+  .logout-btn { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 16px; padding: 4px; transition: color 0.2s; }
   .logout-btn:hover { color: var(--text); }
 
-  /* ─── MAIN CONTENT ─── */
-  .main {
-    margin-left: var(--sidebar-w);
-    min-height: 100vh;
-    padding: 40px 48px;
-  }
-
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 40px;
-  }
-
-  .page-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-  }
-
-  .page-title span { color: var(--gold); }
-
-  .topbar-right {
-    display: flex; align-items: center; gap: 16px;
-  }
-
-  .badge-domain {
-    background: rgba(46,204,113,0.1);
-    border: 1px solid rgba(46,204,113,0.3);
-    color: var(--green);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 6px 14px;
-    border-radius: 20px;
-    display: flex; align-items: center; gap: 6px;
-  }
-
+  /* MAIN */
+  .main { margin-left: var(--sidebar-w); min-height: 100vh; padding: 40px 48px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+  .page-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; }
+  .badge-domain { background: rgba(46,204,113,0.1); border: 1px solid rgba(46,204,113,0.3); color: var(--green); font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; display: flex; align-items: center; gap: 6px; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+  /* WELCOME BANNER */
+  .welcome-row { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px 40px; margin-bottom: 48px; display: flex; align-items: center; justify-content: space-between; position: relative; overflow: hidden; }
+  .welcome-row::after { content: ''; position: absolute; top: 0; right: 0; width: 200px; height: 100%; background: radial-gradient(circle at right, rgba(201,168,76,0.07), transparent 70%); pointer-events: none; }
+  .welcome-text h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .welcome-text p { font-size: 14px; color: var(--muted); }
+  .welcome-date { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.6; }
+
+  /* SECTION LABEL */
+  .section-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: 20px; }
+
+  /* LAUNCHER GRID */
+  .launcher-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-bottom: 48px; }
+
+  .launcher-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 30px 20px 26px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    text-align: center; cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s, background 0.2s;
+    position: relative; overflow: hidden;
   }
 
-  /* ─── PAGES ─── */
-  .page { display: none; animation: fadeIn 0.35s ease; }
-  .page.active { display: block; }
+  .launcher-item:hover { border-color: var(--gold); background: var(--surface2); transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  .launcher-icon { width: 64px; height: 64px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 28px; transition: transform 0.2s; flex-shrink: 0; }
+  .launcher-item:hover .launcher-icon { transform: scale(1.1); }
+  .launcher-icon.green { background: rgba(46,204,113,0.15); }
+  .launcher-icon.gold  { background: rgba(201,168,76,0.15); }
+  .launcher-icon.blue  { background: rgba(52,152,219,0.15); }
+  .launcher-icon.dim   { background: rgba(255,255,255,0.04); }
 
-  /* ─── DASHBOARD PAGE ─── */
-  .stats-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 36px;
-  }
+  .launcher-name { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.35; }
 
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    position: relative;
-    overflow: hidden;
-  }
+  /* PANEL OVERLAY */
+  .panel-overlay { display: none; position: fixed; inset: 0; z-index: 200; }
+  .panel-overlay.open { display: block; }
 
-  .stat-card::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0;
-    width: 80px; height: 80px;
-    background: radial-gradient(circle at top right, rgba(201,168,76,0.1), transparent 70%);
-  }
-
-  .stat-icon {
-    font-size: 22px;
-    margin-bottom: 16px;
-    display: block;
-  }
-
-  .stat-value {
-    font-family: 'Syne', sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--gold-light);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-
-  .stat-label { font-size: 13px; color: var(--muted); }
-
-  .section-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    display: flex; align-items: center; gap: 10px;
-  }
-
-  .section-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-  }
-
-  .tool-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 28px;
-    cursor: pointer;
-    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-    position: relative;
-    overflow: hidden;
-    text-decoration: none;
-    display: block;
-  }
-
-  .tool-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-  }
-
-  .tool-card-top {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    margin-bottom: 16px;
-  }
-
-  .tool-emoji {
-    width: 48px; height: 48px;
-    border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px;
-    flex-shrink: 0;
-  }
-
-  .tool-emoji.green { background: rgba(46,204,113,0.15); }
-  .tool-emoji.gold  { background: rgba(201,168,76,0.15); }
-  .tool-emoji.blue  { background: rgba(52,152,219,0.15); }
-
-  .tool-arrow {
-    color: var(--muted);
-    font-size: 18px;
-    transition: color 0.2s, transform 0.2s;
-  }
-
-  .tool-card:hover .tool-arrow { color: var(--gold); transform: translate(3px, -3px); }
-
-  .tool-name {
-    font-family: 'Syne', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .tool-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 20px; }
-
-  .tool-url {
-    font-size: 11px;
-    color: var(--border);
-    font-family: monospace;
-    background: var(--bg);
-    padding: 6px 10px;
-    border-radius: 6px;
-    display: flex; align-items: center; gap: 6px;
-  }
-
-  .tool-url-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-
-  /* ─── TOOL VIEWER PAGE ─── */
-  .tool-viewer-header {
-    display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
-  }
-
-  .back-btn {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 18px;
-    color: var(--muted);
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .back-btn:hover { color: var(--text); border-color: var(--gold); }
-
-  .iframe-wrap {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    height: calc(100vh - 240px);
-    min-height: 500px;
+  .panel {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 360px;
+    background: var(--surface); border-left: 1px solid var(--border);
     display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform 0.3s ease;
+    z-index: 201;
+  }
+  .panel-overlay.open .panel { transform: translateX(0); }
+
+  .panel-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 200;
   }
 
-  .iframe-bar {
-    background: var(--bg);
+  .panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 28px 24px;
     border-bottom: 1px solid var(--border);
-    padding: 12px 20px;
-    display: flex; align-items: center; gap: 12px;
     flex-shrink: 0;
   }
 
-  .iframe-dots { display: flex; gap: 6px; }
-  .iframe-dots span {
-    width: 10px; height: 10px; border-radius: 50%;
+  .panel-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+
+  .panel-close { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 4px; transition: color 0.2s; line-height: 1; }
+  .panel-close:hover { color: var(--text); }
+
+  .panel-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+
+  /* NOTIFICATIONS */
+  .notif-empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .notif-empty-icon { font-size: 40px; margin-bottom: 16px; display: block; opacity: 0.4; }
+  .notif-empty p { font-size: 14px; line-height: 1.6; }
+
+  .notif-item {
+    display: flex; gap: 14px; padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .notif-item:last-child { border-bottom: none; }
+  .notif-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 6px; }
+  .notif-dot.read { background: var(--border); }
+  .notif-content { flex: 1; }
+  .notif-msg { font-size: 13px; color: var(--text); line-height: 1.5; margin-bottom: 4px; }
+  .notif-time { font-size: 11px; color: var(--muted); }
+
+  /* SETTINGS */
+  .settings-section { margin-bottom: 32px; }
+  .settings-section-title { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 16px; }
+
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-label { font-size: 14px; color: var(--text); }
+  .setting-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Toggle switch */
+  .toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .toggle-slider { position: absolute; inset: 0; background: var(--border); border-radius: 24px; cursor: pointer; transition: background 0.2s; }
+  .toggle-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: transform 0.2s; }
+  .toggle input:checked + .toggle-slider { background: var(--gold); }
+  .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+  .setting-select {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px;
+    padding: 7px 12px; outline: none; cursor: pointer;
   }
 
-  .iframe-dots span:nth-child(1) { background: #ff5f57; }
-  .iframe-dots span:nth-child(2) { background: #ffbd2e; }
-  .iframe-dots span:nth-child(3) { background: #28ca41; }
-
-  .iframe-url {
-    flex: 1;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 6px 14px;
-    font-size: 12px;
-    color: var(--muted);
-    font-family: monospace;
+  .profile-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px;
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 24px;
   }
+  .profile-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; color: #0d1f17; flex-shrink: 0; }
+  .profile-info .profile-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .profile-info .profile-email { font-size: 12px; color: var(--muted); }
 
-  .iframe-open-btn {
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    color: #0d1f17;
-    border: none;
-    border-radius: 6px;
-    padding: 7px 14px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: 'Syne', sans-serif;
-    white-space: nowrap;
-  }
-
-  iframe.tool-frame {
-    flex: 1;
-    border: none;
-    width: 100%;
-  }
+  .danger-btn { width: 100%; background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); color: #e74c3c; border-radius: 10px; padding: 12px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+  .danger-btn:hover { background: rgba(231,76,60,0.2); }
 </style>
 </head>
 <body>
 
-<!-- ─── LOGIN SCREEN ─── -->
+<!-- LOGIN -->
 <div id="login-screen">
   <div class="login-card">
     <div class="login-logo">
@@ -546,46 +209,29 @@
     </div>
     <h1 class="login-title">Welcome back</h1>
     <p class="login-sub">Sign in to access your business tools</p>
-
     <label>Email address</label>
     <input type="email" id="email-input" placeholder="you@dobizafrica.com" />
-
     <label>Password</label>
     <input type="password" id="pass-input" placeholder="••••••••" />
-
     <button class="btn-login" onclick="doLogin()">Sign In →</button>
     <p class="login-hint">Demo: press Sign In with any credentials</p>
   </div>
 </div>
 
-<!-- ─── APP SHELL ─── -->
+<!-- APP -->
 <div id="app-shell">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-logo">
       <div class="logo-mark">D</div>
       <div class="logo-text">DoBiz<span style="color:var(--gold)">Africa</span></div>
     </div>
-
     <nav>
-      <span class="nav-label">Main</span>
-      <button class="nav-item active" onclick="showPage('dashboard', this)">
-        <span class="nav-icon">🏠</span> Dashboard
-      </button>
-
-      <span class="nav-label">Business Tools</span>
-      <button class="nav-item" onclick="openTool('rates', this)">
-        <span class="nav-icon">🏦</span> Bank Interest Rates
-      </button>
-      <button class="nav-item" onclick="openTool('compare', this)">
-        <span class="nav-icon">📶</span> Network Comparison
-      </button>
-      <button class="nav-item" onclick="openTool('insurance', this)">
-        <span class="nav-icon">🛡️</span> Insurance Providers
-      </button>
+      <span class="nav-label">Menu</span>
+      <button class="nav-item active"><span class="nav-icon">🏠</span> Home</button>
+      <button class="nav-item" onclick="openPanel('notifications')"><span class="nav-icon">🔔</span> Notifications</button>
+      <button class="nav-item" onclick="openPanel('settings')"><span class="nav-icon">⚙️</span> Settings</button>
     </nav>
-
     <div class="sidebar-footer">
       <div class="user-badge">
         <div class="avatar" id="sidebar-avatar">U</div>
@@ -598,178 +244,193 @@
     </div>
   </aside>
 
-  <!-- MAIN -->
   <main class="main">
     <div class="topbar">
-      <div>
-        <div id="page-heading" class="page-title">Dashboard</div>
-      </div>
-      <div class="topbar-right">
-        <div class="badge-domain"><div class="dot"></div> app.dobizafrica.com</div>
-      </div>
+      <div class="page-title">My Tools</div>
+      <div class="badge-domain"><div class="dot"></div> app.dobizafrica.com</div>
     </div>
 
-    <!-- DASHBOARD PAGE -->
-    <div id="page-dashboard" class="page active">
-      <div class="stats-row">
-        <div class="stat-card">
-          <span class="stat-icon">🛠️</span>
-          <div class="stat-value">3</div>
-          <div class="stat-label">Active Business Tools</div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">🌍</span>
-          <div class="stat-value">1</div>
-          <div class="stat-label">Unified Domain</div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">🔒</span>
-          <div class="stat-value">Live</div>
-          <div class="stat-label">Secure App Access</div>
-        </div>
+    <div class="welcome-row">
+      <div class="welcome-text">
+        <h2>Good <span id="greeting-time">morning</span>, <span id="greeting-name">there</span> 👋</h2>
+        <p>Select a tool below. Each one will open in its own page.</p>
       </div>
-
-      <div class="section-title">Your Tools</div>
-
-      <div class="tools-grid">
-
-        <div class="tool-card" onclick="openTool('rates', null)">
-          <div class="tool-card-top">
-            <div class="tool-emoji green">🏦</div>
-            <div class="tool-arrow">↗</div>
-          </div>
-          <div class="tool-name">Bank Interest Rates</div>
-          <div class="tool-desc">Compare and track bank interest rates across Botswana. Upload and manage rate data through the admin panel.</div>
-          <div class="tool-url"><span class="tool-url-dot"></span>app.dobizafrica.com/rates</div>
-        </div>
-
-        <div class="tool-card" onclick="openTool('compare', null)">
-          <div class="tool-card-top">
-            <div class="tool-emoji gold">📶</div>
-            <div class="tool-arrow">↗</div>
-          </div>
-          <div class="tool-name">Network Comparison</div>
-          <div class="tool-desc">Find the best mobile network in Botswana. Side-by-side comparison of coverage, data plans, and pricing.</div>
-          <div class="tool-url"><span class="tool-url-dot"></span>app.dobizafrica.com/compare</div>
-        </div>
-
-        <div class="tool-card" onclick="openTool('insurance', null)">
-          <div class="tool-card-top">
-            <div class="tool-emoji blue">🛡️</div>
-            <div class="tool-arrow">↗</div>
-          </div>
-          <div class="tool-name">Insurance Providers</div>
-          <div class="tool-desc">Browse and compare insurance providers across Botswana. Find the right cover for your business needs.</div>
-          <div class="tool-url"><span class="tool-url-dot"></span>app.dobizafrica.com/insurance</div>
-        </div>
-
-      </div>
+      <div class="welcome-date" id="current-date"></div>
     </div>
 
-    <!-- TOOL VIEWER PAGE -->
-    <div id="page-tool" class="page">
-      <div class="tool-viewer-header">
-        <button class="back-btn" onclick="showPage('dashboard', document.querySelector('.nav-item'))">← Back to Dashboard</button>
-        <div id="tool-breadcrumb" style="color:var(--muted);font-size:14px;"></div>
-      </div>
-      <div class="iframe-wrap">
-        <div class="iframe-bar">
-          <div class="iframe-dots"><span></span><span></span><span></span></div>
-          <div class="iframe-url" id="iframe-url-display"></div>
-          <button class="iframe-open-btn" id="iframe-open-btn" onclick="openExternal()">Open in New Tab ↗</button>
-        </div>
-        <iframe id="tool-frame" class="tool-frame" src="" title="Tool"></iframe>
-      </div>
+    <div class="section-label">Business Tools</div>
+    <div class="launcher-grid">
+
+      <a href="https://rates-parser.vercel.app/" target="_blank" class="launcher-item">
+        <div class="launcher-icon green">🏦</div>
+        <div class="launcher-name">Bank Interest Rates</div>
+      </a>
+
+      <a href="https://botswana-network-comparison.streamlit.app/" target="_blank" class="launcher-item">
+        <div class="launcher-icon gold">📶</div>
+        <div class="launcher-name">Network Comparison</div>
+      </a>
+
+      <a href="https://botuinsure.vercel.app/" target="_blank" class="launcher-item">
+        <div class="launcher-icon blue">🛡️</div>
+        <div class="launcher-name">Insurance Providers</div>
+      </a>
+
     </div>
 
   </main>
 </div>
 
+<!-- NOTIFICATIONS PANEL -->
+<div class="panel-overlay" id="panel-notifications">
+  <div class="panel-backdrop" onclick="closePanel('notifications')"></div>
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Notifications</div>
+      <button class="panel-close" onclick="closePanel('notifications')">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="notif-item">
+        <div class="notif-dot"></div>
+        <div class="notif-content">
+          <div class="notif-msg">Welcome to DoBiz Africa. Your account is set up and your tools are ready to use.</div>
+          <div class="notif-time">Just now</div>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-dot"></div>
+        <div class="notif-content">
+          <div class="notif-msg">Bank Interest Rates tool has been updated with the latest data.</div>
+          <div class="notif-time">Today</div>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-dot read"></div>
+        <div class="notif-content">
+          <div class="notif-msg">New tools are coming soon — Business Analytics and AI Assistant.</div>
+          <div class="notif-time">This week</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="panel-overlay" id="panel-settings">
+  <div class="panel-backdrop" onclick="closePanel('settings')"></div>
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Settings</div>
+      <button class="panel-close" onclick="closePanel('settings')">✕</button>
+    </div>
+    <div class="panel-body">
+
+      <div class="profile-card">
+        <div class="profile-avatar" id="settings-avatar">U</div>
+        <div class="profile-info">
+          <div class="profile-name" id="settings-name">User</div>
+          <div class="profile-email" id="settings-email">user@dobizafrica.com</div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Preferences</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Email notifications</div>
+            <div class="setting-sub">Get updates on new tools and data</div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked id="toggle-notif"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Open tools in new tab</div>
+            <div class="setting-sub">Always open tools in a new browser tab</div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked id="toggle-newtab"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Language</div>
+          </div>
+          <select class="setting-select">
+            <option>English</option>
+            <option>Setswana</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Account</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Account type</div>
+            <div class="setting-sub">Business Account</div>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Domain</div>
+            <div class="setting-sub">app.dobizafrica.com</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="danger-btn" onclick="doLogout()">Sign Out</button>
+
+    </div>
+  </div>
+</div>
+
 <script>
-  const TOOLS = {
-    rates: {
-      name: 'Bank Interest Rates',
-      url: 'https://rates-parser.vercel.app/',
-      route: '/rates'
-    },
-    compare: {
-      name: 'Network Comparison',
-      url: 'https://botswana-network-comparison.streamlit.app/',
-      route: '/compare'
-    },
-    insurance: {
-      name: 'Insurance Providers',
-      url: 'https://botuinsure.vercel.app/',
-      route: '/insurance'
-    }
-  };
-
-  let currentExternalUrl = '';
-  let currentUser = '';
-
   function doLogin() {
     const email = document.getElementById('email-input').value || 'user@dobizafrica.com';
-    currentUser = email.split('@')[0];
-    const initial = currentUser[0].toUpperCase();
+    const name = email.split('@')[0];
+    document.getElementById('sidebar-avatar').textContent = name[0].toUpperCase();
+    document.getElementById('sidebar-name').textContent = name;
+    document.getElementById('greeting-name').textContent = name;
+    document.getElementById('settings-avatar').textContent = name[0].toUpperCase();
+    document.getElementById('settings-name').textContent = name;
+    document.getElementById('settings-email').textContent = email;
 
-    document.getElementById('sidebar-avatar').textContent = initial;
-    document.getElementById('sidebar-name').textContent = currentUser;
+    const hour = new Date().getHours();
+    document.getElementById('greeting-time').textContent = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
+
+    const now = new Date();
+    document.getElementById('current-date').innerHTML =
+      now.toLocaleDateString('en-GB', { weekday: 'long' }) + '<br>' +
+      now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app-shell').style.display = 'block';
   }
 
   function doLogout() {
+    closePanel('notifications');
+    closePanel('settings');
     document.getElementById('login-screen').style.display = 'flex';
     document.getElementById('app-shell').style.display = 'none';
     document.getElementById('email-input').value = '';
     document.getElementById('pass-input').value = '';
   }
 
-  function showPage(id, navEl) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-' + id).classList.add('active');
-
+  function openPanel(name) {
+    document.getElementById('panel-' + name).classList.add('open');
+    // mark nav item active
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    if (navEl) navEl.classList.add('active');
-
-    if (id === 'dashboard') {
-      document.getElementById('page-heading').innerHTML = 'Dashboard';
-    }
+    event.currentTarget.classList.add('active');
   }
 
-  function openTool(key, navEl) {
-    const tool = TOOLS[key];
-    currentExternalUrl = tool.url;
-
-    document.getElementById('tool-frame').src = tool.url;
-    document.getElementById('iframe-url-display').textContent = 'app.dobizafrica.com' + tool.route;
-    document.getElementById('tool-breadcrumb').textContent = 'Dashboard → ' + tool.name;
-    document.getElementById('page-heading').innerHTML = tool.name;
-
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-
-    if (navEl) {
-      navEl.classList.add('active');
-    } else {
-      const btns = document.querySelectorAll('.nav-item');
-      btns.forEach(b => {
-        if (b.textContent.trim().includes(tool.name.split(' ')[0])) b.classList.add('active');
-      });
-    }
-
-    showPage('tool', null);
+  function closePanel(name) {
+    document.getElementById('panel-' + name).classList.remove('open');
+    // restore home as active
+    document.querySelectorAll('.nav-item')[0].classList.add('active');
+    document.querySelectorAll('.nav-item').forEach((n, i) => { if (i > 0) n.classList.remove('active'); });
   }
 
-  function openExternal() {
-    window.open(currentExternalUrl, '_blank');
-  }
-
-  // Allow pressing Enter on login
   document.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && document.getElementById('login-screen').style.display !== 'none') {
-      doLogin();
-    }
+    if (e.key === 'Escape') { closePanel('notifications'); closePanel('settings'); }
+    if (e.key === 'Enter' && document.getElementById('login-screen').style.display !== 'none') doLogin();
   });
 </script>
 </body>
