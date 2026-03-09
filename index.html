@@ -45,6 +45,15 @@
   .btn-login:hover { opacity: 0.9; transform: translateY(-1px); }
   .login-hint { text-align: center; margin-top: 20px; font-size: 12px; color: var(--muted); }
 
+  .auth-tabs { display: flex; gap: 4px; background: var(--bg); border-radius: 10px; padding: 4px; margin-bottom: 28px; }
+  .auth-tab { flex: 1; padding: 9px; border: none; background: none; border-radius: 7px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .auth-tab.active { background: var(--surface); color: var(--text); }
+
+  .auth-error { background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); color: #e74c3c; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; display: none; }
+  .auth-success { background: rgba(46,204,113,0.1); border: 1px solid rgba(46,204,113,0.3); color: #2ecc71; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; display: none; }
+
+  .btn-login:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
   /* APP SHELL */
   #app-shell { display: none; min-height: 100vh; }
 
@@ -207,14 +216,35 @@
       <div class="logo-mark">D</div>
       <div class="logo-text">DoBiz<span>Africa</span></div>
     </div>
-    <h1 class="login-title">Welcome back</h1>
-    <p class="login-sub">Sign in to access your business tools</p>
-    <label>Email address</label>
-    <input type="email" id="email-input" placeholder="you@dobizafrica.com" />
-    <label>Password</label>
-    <input type="password" id="pass-input" placeholder="••••••••" />
-    <button class="btn-login" onclick="doLogin()">Sign In →</button>
-    <p class="login-hint">Demo: press Sign In with any credentials</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('signin')">Sign In</button>
+      <button class="auth-tab" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <div id="auth-error" class="auth-error"></div>
+    <div id="auth-success" class="auth-success"></div>
+
+    <div id="tab-signin">
+      <h1 class="login-title">Welcome back</h1>
+      <p class="login-sub" style="margin-bottom:24px">Sign in to access your business tools</p>
+      <label>Email address</label>
+      <input type="email" id="signin-email" placeholder="you@dobizafrica.com" />
+      <label>Password</label>
+      <input type="password" id="signin-pass" placeholder="••••••••" />
+      <button class="btn-login" id="btn-signin" onclick="doSignIn()">Sign In &rarr;</button>
+    </div>
+
+    <div id="tab-signup" style="display:none">
+      <h1 class="login-title">Create account</h1>
+      <p class="login-sub" style="margin-bottom:24px">Join DoBiz Africa to access all tools</p>
+      <label>Email address</label>
+      <input type="email" id="signup-email" placeholder="you@dobizafrica.com" />
+      <label>Password</label>
+      <input type="password" id="signup-pass" placeholder="Min. 6 characters" />
+      <button class="btn-login" id="btn-signup" onclick="doSignUp()">Create Account &rarr;</button>
+    </div>
+
   </div>
 </div>
 
@@ -253,7 +283,7 @@
     <div class="welcome-row">
       <div class="welcome-text">
         <h2>Good <span id="greeting-time">morning</span>, <span id="greeting-name">there</span> 👋</h2>
-        <p>Select a tool below.</p>
+        <p>Select a tool below. Each one will open in its own page.</p>
       </div>
       <div class="welcome-date" id="current-date"></div>
     </div>
@@ -329,7 +359,7 @@
         <div class="profile-avatar" id="settings-avatar">U</div>
         <div class="profile-info">
           <div class="profile-name" id="settings-name">User</div>
-          <div class="profile-email" id="settings-email">user@dobizafrica.com</div>
+          <div class="profile-email" id="settings-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dca9afb9ae9cb8b3beb5a6bdbaaeb5bfbdf2bfb3b1">[email&#160;protected]</a></div>
         </div>
       </div>
 
@@ -382,9 +412,91 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  function doLogin() {
-    const email = document.getElementById('email-input').value || 'user@dobizafrica.com';
+  const SUPABASE_URL = 'https://ribrhjtyiovcjofwcewc.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJpYnJoanR5aW92Y2pvZndjZXdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5OTkyNjIsImV4cCI6MjA4ODU3NTI2Mn0.IyKQs_ZS-FBVsed5ET62qyY04tLoAhD3wCXE_HTxKKc';
+  const { createClient } = supabase;
+  const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  window.addEventListener('load', async () => {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) loadApp(session.user);
+  });
+
+  function switchTab(tab) {
+    document.getElementById('tab-signin').style.display = tab === 'signin' ? 'block' : 'none';
+    document.getElementById('tab-signup').style.display = tab === 'signup' ? 'block' : 'none';
+    document.querySelectorAll('.auth-tab').forEach((t, i) => {
+      t.classList.toggle('active', (i === 0 && tab === 'signin') || (i === 1 && tab === 'signup'));
+    });
+    hideMessages();
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('auth-error');
+    el.textContent = msg;
+    el.style.display = 'block';
+    document.getElementById('auth-success').style.display = 'none';
+  }
+
+  function showSuccess(msg) {
+    const el = document.getElementById('auth-success');
+    el.textContent = msg;
+    el.style.display = 'block';
+    document.getElementById('auth-error').style.display = 'none';
+  }
+
+  function hideMessages() {
+    document.getElementById('auth-error').style.display = 'none';
+    document.getElementById('auth-success').style.display = 'none';
+  }
+
+  function setLoading(btnId, loading) {
+    const btn = document.getElementById(btnId);
+    btn.disabled = loading;
+    if (btnId === 'btn-signin') btn.textContent = loading ? 'Signing in...' : 'Sign In →';
+    if (btnId === 'btn-signup') btn.textContent = loading ? 'Creating account...' : 'Create Account →';
+  }
+
+  async function doSignIn() {
+    const email = document.getElementById('signin-email').value.trim();
+    const password = document.getElementById('signin-pass').value;
+    if (!email || !password) return showError('Please enter your email and password.');
+    setLoading('btn-signin', true);
+    hideMessages();
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    setLoading('btn-signin', false);
+    if (error) return showError(error.message);
+    loadApp(data.user);
+  }
+
+  async function doSignUp() {
+    const email = document.getElementById('signup-email').value.trim();
+    const password = document.getElementById('signup-pass').value;
+    if (!email || !password) return showError('Please fill in all fields.');
+    if (password.length < 6) return showError('Password must be at least 6 characters.');
+    setLoading('btn-signup', true);
+    hideMessages();
+    const { data, error } = await sb.auth.signUp({ email, password });
+    setLoading('btn-signup', false);
+    if (error) return showError(error.message);
+    showSuccess('Account created! Check your email to confirm, then sign in.');
+    switchTab('signin');
+  }
+
+  async function doLogout() {
+    await sb.auth.signOut();
+    closePanel('notifications');
+    closePanel('settings');
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app-shell').style.display = 'none';
+    document.getElementById('signin-email').value = '';
+    document.getElementById('signin-pass').value = '';
+  }
+
+  function loadApp(user) {
+    const email = user.email;
     const name = email.split('@')[0];
     document.getElementById('sidebar-avatar').textContent = name[0].toUpperCase();
     document.getElementById('sidebar-name').textContent = name;
@@ -405,32 +517,23 @@
     document.getElementById('app-shell').style.display = 'block';
   }
 
-  function doLogout() {
-    closePanel('notifications');
-    closePanel('settings');
-    document.getElementById('login-screen').style.display = 'flex';
-    document.getElementById('app-shell').style.display = 'none';
-    document.getElementById('email-input').value = '';
-    document.getElementById('pass-input').value = '';
-  }
-
   function openPanel(name) {
     document.getElementById('panel-' + name).classList.add('open');
-    // mark nav item active
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     event.currentTarget.classList.add('active');
   }
 
   function closePanel(name) {
     document.getElementById('panel-' + name).classList.remove('open');
-    // restore home as active
-    document.querySelectorAll('.nav-item')[0].classList.add('active');
-    document.querySelectorAll('.nav-item').forEach((n, i) => { if (i > 0) n.classList.remove('active'); });
+    document.querySelectorAll('.nav-item').forEach((n, i) => n.classList.toggle('active', i === 0));
   }
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closePanel('notifications'); closePanel('settings'); }
-    if (e.key === 'Enter' && document.getElementById('login-screen').style.display !== 'none') doLogin();
+    if (e.key === 'Enter' && document.getElementById('login-screen').style.display !== 'none') {
+      const isSignup = document.getElementById('tab-signup').style.display !== 'none';
+      isSignup ? doSignUp() : doSignIn();
+    }
   });
 </script>
 </body>
